@@ -1,10 +1,10 @@
-# NeetCode Submissions - Algorithm Solutions
+# Neetcode Submissions API Reference
 
-**Base URL:** `http://localhost:8000/api`  
-**Authentication:** Bearer JWT Token or Session Cookie
+**Base URL:** `N/A`  
+**Authentication:** None
 
 ## Overview
-The repository consists of independent Python scripts that solve individual data‑structures and algorithms problems (e.g., duplicate‑integer, is‑anagram). It is a monolithic codebase with no web service layer, so it does not expose any HTTP endpoints or routes. Consequently, there are no request parameters, responses, or error codes to document.
+The neetcode-submissions repository is a monolithic collection of Python scripts that solve coding interview problems. It does not expose a web service or HTTP API; the code is intended to be run directly with the Python interpreter. Therefore, there are no routable endpoints, authentication mechanisms, or HTTP error codes defined for this codebase.
 
 ## Endpoints
 No endpoints mapped.
