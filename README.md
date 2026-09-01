@@ -1,18 +1,18 @@
-# NeetCode Submissions
+# neetcode-submissions
 
-A curated collection of Python solutions for Data Structures & Algorithms problems.
+A curated collection of Python solutions for NeetCode algorithm challenges.
 
 ## Overview
 
-This repository contains a monolithic set of Python scripts that solve a wide range of coding interview questions featured on the NeetCode platform. Each problem resides in its own folder under `Data Structures & Algorithms/`, with a single `submission-0.py` file that implements the reference solution. The structure is flat and self‑contained, making it easy to explore, run, and adapt any algorithm implementation.
+This repository houses a comprehensive set of Python implementations for the algorithm problems presented in the NeetCode curriculum. Each problem resides in its own dedicated folder under the `Data Structures & Algorithms` directory, containing a self‑contained `submission-0.py` file that can be executed directly. The project is organized as a single monolithic codebase, making it easy to explore, test, and extend the solutions.
 
 ## Features
 
-- Hundreds of problem‑specific Python scripts, each isolated in its own directory.
-- Consistent naming convention (`submission-0.py`) for quick identification and execution.
-- Solutions cover core topics such as arrays, strings, linked lists, trees, graphs, dynamic programming, and more.
-- No external dependencies – pure Python standard library implementations ensure portability.
-- Read‑me and folder hierarchy provide intuitive navigation for learners and interview prep.
+- One‑folder‑per‑problem layout for clear navigation (e.g., `duplicate-integer`, `is-anagram`).
+- Each solution includes a ready‑to‑run `submission-0.py` script with a standard function signature.
+- Consistent Python 3.x code style across all solutions, adhering to PEP 8 guidelines.
+- Comprehensive README with quick‑start instructions and usage examples.
+- No external dependencies – pure Python implementations suitable for offline execution.
 
 ## Quick Start
 
@@ -23,18 +23,17 @@ git clone https://github.com/SudeshDahale/neetcode-submissions.git
 cd neetcode-submissions
 
 # (Optional) Create a virtual environment
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv venv
+source venv/bin/activate
 
 # Run a sample solution, e.g., the "is-anagram" problem
-python "Data Structures & Algorithms/is-anagram/submission-0.py" < input.txt
+python "Data Structures & Algorithms/is-anagram/submission-0.py"
 ```
-Replace `input.txt` with your own test data or modify the script to use hard‑coded values.
 ```
 
 ## Architecture
 
-Monolithic – all algorithm solutions live in a single repository without internal service boundaries; each script is independent and can be executed directly.
+The project follows a monolithic architecture where all algorithm solutions are stored in a single repository. Each problem is a static module consisting of a solitary Python script; there is no runtime service layer or database. The static‑site aspect refers to the repository’s documentation (README and any markdown files) which are rendered directly by GitHub, providing a simple, navigable view of the codebase.
 
 ---
 *This file is kept in sync by [AutoScribe](https://github.com) — edits here may be overwritten on the next sync.*
