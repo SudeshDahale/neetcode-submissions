@@ -1,67 +1,55 @@
-# Developer Runbook for SudeshDahale/neetcode-submissions
+# Developer Runbook: neetcode-submissions
 
 ## Prerequisites
-- Operating System: Any (Linux, macOS, Windows).
-- Python 3.8+ installed and added to PATH.
-- Git for version control.
+- Git
+- Python 3.8 or newer (the scripts are written for Python 3)
+- Optional: virtualenv or Python's built‑in venv module for isolated environments
 
 ## Local Setup & Development
-1. 1. Clone the repository:
-2.    ```
+1. 1. **Clone the repository**
+2.    ```bash
 3.    git clone https://github.com/SudeshDahale/neetcode-submissions.git
 4.    cd neetcode-submissions
 5.    ```
-6. 2. (Optional) Create and activate a virtual environment to isolate dependencies:
-7.    ```
-8.    python -m venv .venv
-9.    # On macOS/Linux
-10.    source .venv/bin/activate
-11.    # On Windows
-12.    .venv\Scripts\activate
-13.    ```
-14. 3. Install any third‑party libraries required by the solutions. Most scripts are pure‑Python, but if a script imports a package (e.g., `numpy`, `networkx`), install it:
-15.    ```
-16.    pip install -r requirements.txt   # (file may be empty or missing; safe to run)
+6. 
+7. 2. **Create an isolated Python environment** (recommended)
+8.    ```bash
+9.    python3 -m venv .venv
+10.    source .venv/bin/activate   # on macOS/Linux
+11.    .\\venv\\Scripts\\activate # on Windows
+12.    ```
+13. 
+14. 3. **Install dependencies** (the repository does not ship a `requirements.txt`, so the only requirement is the standard library). If you add third‑party packages later, list them here and run:
+15.    ```bash
+16.    pip install -r requirements.txt
 17.    ```
-18.    *If `requirements.txt` does not exist, inspect the script for import statements and install the missing packages manually.*
-19. 4. Verify the Python interpreter version:
-20.    ```
-21.    python --version   # Should report 3.8 or higher
+18. 
+19. 4. **Verify the Python interpreter**
+20.    ```bash
+21.    python --version   # should report 3.8+
 22.    ```
 
 ## Running Tests
 ```bash
-Run any solution script directly with Python. Example commands for the sample submissions:
+Run any solution script directly with the Python interpreter. Example:
 ```bash
-# Duplicate Integer problem
 python "Data Structures & Algorithms/duplicate-integer/submission-0.py"
-
-# Is Anagram problem
 python "Data Structures & Algorithms/is-anagram/submission-0.py"
 ```
-If a script expects input from STDIN, you can provide it via a heredoc or pipe:
-```bash
-python "Data Structures & Algorithms/is-anagram/submission-0.py" << EOF
-listen
-silent
-EOF
-```
+If you add a test suite later (e.g., using `unittest` or `pytest`), invoke it with the usual command (`python -m unittest discover` or `pytest`).
 ```
 
 ## Troubleshooting
-### `python: command not found` or `python3: command not found`
-**Resolution:** Install Python 3.8+ and ensure the executable is on your PATH. On Ubuntu: `sudo apt-get install python3`. On macOS with Homebrew: `brew install python`. On Windows, download the installer from python.org and check "Add Python to PATH" during install.
+### `SyntaxError` or `IndentationError` when executing a script
+**Resolution:** Make sure you are using Python 3.x. The repository is written for Python 3; running it with Python 2 will raise syntax errors.
 
-### ImportError for a third‑party library (e.g., `ModuleNotFoundError: No module named 'numpy'`)
-**Resolution:** Activate your virtual environment (if using) and install the missing package: `pip install numpy`. If the repository does not ship a `requirements.txt`, add the package to it for future reproducibility.
+### `ModuleNotFoundError` for a third‑party package
+**Resolution:** Install the missing package into your active virtual environment, e.g., `pip install package-name`. If the repository adds a `requirements.txt` in the future, run `pip install -r requirements.txt`.
 
-### SyntaxError indicating an older Python version (e.g., `SyntaxError: invalid syntax` on f‑strings)
-**Resolution:** Ensure you are running Python 3.6+ (f‑strings require 3.6). Check with `python --version`. Use `python3` if the system default `python` points to Python 2.
+### File not found: `Data Structures & Algorithms/...`
+**Resolution:** Paths contain spaces. Either quote the whole path (as shown in the testing commands) or escape the spaces (`Data\ Structures\ &\ Algorithms/...`). Ensure you are running the command from the repository root.
 
-### FileNotFoundError when running a script with a relative path
-**Resolution:** Run the script from the repository root (the directory containing the `Data Structures & Algorithms` folder) or provide the correct relative path. Example: `python "Data Structures & Algorithms/is-anagram/submission-0.py"`.
-
-### Script hangs or waits for input indefinitely
-**Resolution:** Many solutions read from `stdin`. Provide the required input via a heredoc, pipe, or by typing directly into the terminal followed by `Enter`. Press `Ctrl+D` (Linux/macOS) or `Ctrl+Z` then `Enter` (Windows) to signal end‑of‑file.
+### Virtual environment activation fails
+**Resolution:** Confirm you are using the correct activation script for your OS (`source .venv/bin/activate` on macOS/Linux, `.\\venv\\Scripts\\activate` on Windows). If the `.venv` directory does not exist, recreate it with `python3 -m venv .venv`.
 
 
